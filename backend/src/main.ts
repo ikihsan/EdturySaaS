@@ -9,15 +9,20 @@ import { WhatsappService } from './whatsapp.service';
 
 async function bootstrap() {
   const server = express();
+   server.set('trust proxy', 1);
   server.use(json());
 
   const app = await NestFactory.create(AppModule,  new ExpressAdapter(server));
+  
   app.enableCors({ origin: true }); 
+  app.enableShutdownHooks();
+  
   const port = process.env.PORT || 3006;
   await app.listen(port);
-
+  
 
   const httpServer = app.getHttpServer();
+ 
   const io = new IOServer(httpServer, { cors: { origin: true } });
 
 
